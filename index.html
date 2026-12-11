@@ -247,6 +247,7 @@ section.chap{position:relative;padding-block:clamp(72px,12vw,140px)}
 .gallery img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
 .gallery figure:hover img{transform:scale(1.03)}
 .gallery figcaption{position:absolute;left:14px;bottom:14px;font-family:var(--mono);font-size:12px;background:rgba(0,0,0,.65);backdrop-filter:blur(8px);padding:6px 12px;border-radius:999px}
+@media (max-width:520px){.gallery figure{flex-basis:100%}.gallery img{aspect-ratio:3/2}}
 .gal-ctrl{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}
 .gal-ctrl .tools{display:flex;gap:8px;flex-wrap:wrap}
 .btn{appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font:600 14px var(--body);padding:11px 18px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .3s,background .3s,border-color .3s;text-decoration:none}
