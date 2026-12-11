@@ -60,7 +60,6 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:
 .intro::before{content:"";position:absolute;inset:0;z-index:-2;background:
   radial-gradient(800px 500px at var(--mx,50%) var(--my,30%),rgba(58,109,255,.22),transparent 60%),
   radial-gradient(600px 420px at 85% 90%,rgba(199,181,255,.10),transparent 60%),var(--ink)}
-.intro .grid-bg{position:absolute;inset:0;z-index:-1;opacity:.35;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 70%)}
 .roles{position:absolute;inset:0;pointer-events:none;font-family:var(--display);font-weight:800;font-size:clamp(1.1rem,3.4vw,2.6rem);color:var(--fg);letter-spacing:.02em}
 .roles span{position:absolute;display:block;opacity:0;animation:roleIn .9s cubic-bezier(.2,.8,.2,1) forwards}
 .roles span i{font-style:normal;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -135,12 +134,13 @@ section.chap{position:relative;padding-block:clamp(72px,12vw,140px)}
 .big-quote{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,3.2vw,2.4rem);line-height:1.15;margin-bottom:24px;text-wrap:balance}
 .big-quote em{font-style:normal;background:var(--iris);-webkit-background-clip:text;background-clip:text;color:transparent}
 .skills{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
-.skills li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line);transition:background .35s,padding .35s}
-.skills li:hover{background:linear-gradient(90deg,rgba(58,109,255,.12),transparent);padding-left:14px}
+.skills li{border-bottom:1px solid var(--line)}
+.skills li>a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 4px;color:inherit;text-decoration:none;transition:background .35s,padding .35s}
+.skills li>a:hover,.skills li>a:focus-visible{background:linear-gradient(90deg,rgba(58,109,255,.12),transparent);padding-left:14px}
 .skills .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-family:var(--mono);font-weight:600;font-size:13px;background:var(--panel2);border:1px solid var(--line);color:var(--cobalt-2)}
 .skills b{font-family:var(--display);font-weight:600;font-size:clamp(1rem,2.2vw,1.35rem)}
 .skills small{color:var(--muted);font-size:13px;text-align:right;max-width:28ch}
-@media (max-width:820px){.perfil-grid{grid-template-columns:1fr}.portrait{max-width:340px}.skills small{display:none}.skills li{grid-template-columns:44px minmax(0,1fr)}}
+@media (max-width:820px){.perfil-grid{grid-template-columns:1fr}.portrait{max-width:340px}.skills small{display:none}.skills li>a{grid-template-columns:44px minmax(0,1fr)}}
 
 /* STATS + MARQUEE */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
@@ -190,7 +190,8 @@ section.chap{position:relative;padding-block:clamp(72px,12vw,140px)}
 .shot{margin:0;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;min-width:0}
 .shot.wide{grid-column:span 2}
 .shot img,.shot video,.shot iframe{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.shot.wide img,.shot.wide video,.shot.wide iframe{aspect-ratio:auto;min-height:100%}
+.shot.wide img{aspect-ratio:auto;min-height:100%}
+.shot.wide video,.shot.wide iframe{height:auto;aspect-ratio:16/9;min-height:0}
 .shot:hover img{transform:scale(1.04)}
 .shot figcaption{position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:11px;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);padding:5px 10px;border-radius:999px;pointer-events:none}
 .shot video+figcaption{bottom:auto;top:10px}
@@ -303,8 +304,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .kpi{padding:16px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
 .kpi b{display:block;font-family:var(--display);font-size:1.4rem;font-variant-numeric:tabular-nums}
 .kpi span{display:block;color:var(--muted);font-size:13px;margin-top:4px}
-.mine{padding:18px;border-radius:16px;border:1px dashed rgba(155,107,255,.45)}
-.mine p{margin-top:8px;color:#cdd3e1;font-size:14.5px}
 .sec-pieces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
 @media (max-width:900px){.sec-pieces{grid-template-columns:1fr}}
 
@@ -333,7 +332,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </nav>
   <!-- ================= INTRO ================= -->
   <header class="intro" id="inicio">
-   <div class="grid-bg"></div>
    <div class="roles" aria-hidden="true">
     <span class="r1"><i>DESARROLLADOR</i><br>WEB</span>
     <span class="r2">CIBER<br><i>SEGURIDAD</i></span>
@@ -430,10 +428,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p class="big-quote reveal" data-io="" style="margin-top:14px">Desarrollo entornos virtuales y aplicaciones web</p>
       <p class="reveal" data-io="" style="color:var(--muted);max-width:60ch">Soy ingeniero en Entornos Virtuales y Negocios Digitales, egresado de la Universidad Tecnológica de Nezahualcóyotl. Tengo experiencia en desarrollo web, tanto front-end como back-end, administración de bases de datos MySQL y ciberseguridad. Trabajo con Linux/Ubuntu, configuro bases de datos y realizo pruebas de penetración. Además, cuento con experiencia en el diseño de portadas e ilustraciones utilizando Photoshop y Canva.</p>
       <ul class="skills">
-       <li class="reveal" data-io=""><span class="ic">01</span><b>Desarrollo web</b><small>Front-end, back-end, MySQL</small></li>
-       <li class="reveal" data-io=""><span class="ic">02</span><b>Ciberseguridad</b><small>Pentesting, Kali Linux, auditoría</small></li>
-       <li class="reveal" data-io=""><span class="ic">03</span><b>Entornos virtuales</b><small>VR, Matterport, recorridos interactivos</small></li>
-       <li class="reveal" data-io=""><span class="ic">04</span><b>Diseño y video</b><small>Photoshop, Canva, Filmora, FL Studio</small></li>
+       <li class="reveal" data-io=""><a href="#experiencia"><span class="ic">01</span><b>Desarrollo web</b><small>Front-end, back-end, MySQL</small></a></li>
+       <li class="reveal" data-io=""><a href="#laboratorio"><span class="ic">02</span><b>Ciberseguridad</b><small>Pentesting, Kali Linux, auditoría</small></a></li>
+       <li class="reveal" data-io=""><a href="#juego-ia"><span class="ic">03</span><b>Entornos virtuales</b><small>VR, Matterport, recorridos interactivos</small></a></li>
+       <li class="reveal" data-io=""><a href="#diseno"><span class="ic">04</span><b>Diseño y video</b><small>Photoshop, Canva, Filmora, FL Studio</small></a></li>
       </ul>
      </div>
     </div>
@@ -555,9 +553,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
          <p class="verdict" id="verdict"><i style="background:var(--amber)"></i>Amarillo · conviene revisar</p>
          <p id="verdictTxt" class="dim-t">Más cambios de contraseña de lo normal y un intento de ataque web.</p>
          <div class="scen" role="group" aria-label="Escenarios de ejemplo">
-          <button class="btn sm" type="button" data-v="0">Día normal</button>
-          <button class="btn sm on" type="button" data-v="32">Algo fuera de lo común</button>
-          <button class="btn sm" type="button" data-v="100">Ataque en curso</button>
+          <button class="btn sm" type="button" data-v="0" aria-pressed="false">Día normal</button>
+          <button class="btn sm on" type="button" data-v="32" aria-pressed="true">Algo fuera de lo común</button>
+          <button class="btn sm" type="button" data-v="100" aria-pressed="false">Ataque en curso</button>
          </div>
         </div>
        </div>
@@ -577,10 +575,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="kpi reveal" data-io="">
          <b>0</b><span>datos de clientes enviados a internet</span>
         </div>
-       </div>
-       <div class="mine reveal" data-io="">
-        <span class="eyebrow">Mi parte</span>
-        <p>Backend, IA, seguridad, módulos de CVE y Pentest e instalación. Proyecto en equipo con una compañera a cargo de la interfaz, el diseño y la documentación.</p>
        </div>
       </div>
      </div>
@@ -689,7 +683,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
      <div class="lab-grid">
       <div class="lab-photo reveal wipe" data-io="">
        <div class="scan"></div>
-       <img src="lab_topologia.jpg" alt="Laptops conectadas a un router frente a un pizarrón con las IP de la red de práctica" loading="lazy">
+       <img src="lab.jpg" alt="Laptops conectadas a un router frente a un pizarrón con las IP de la red de práctica" loading="lazy">
        <p class="cap">Mesa de práctica: equipos atacante y víctima, router y switch. Al fondo, el direccionamiento de la red.</p>
       </div>
       <div class="term reveal" data-io="">
@@ -954,17 +948,44 @@ document.querySelectorAll('.cert').forEach(c=>{
 
 /* ---------- FanIA semáforo ---------- */
 const arc=document.getElementById('dialArc'), dn=document.getElementById('dialN'), vd=document.getElementById('verdict'), vt=document.getElementById('verdictTxt');
+const sema=document.querySelector('.sema'), scenarioButtons=[...document.querySelectorAll('.scen button')];
 const S={0:['var(--green)','Verde · todo en orden','Un día normal: nada se sale de lo esperado.'],32:['var(--amber)','Amarillo · conviene revisar','Más cambios de contraseña de lo normal y un intento de ataque web.'],100:['var(--red)','Rojo · alerta crítica','Varias señales fuertes al mismo tiempo. FanIA avisa y propone qué revisar primero.']};
-let cur=32;
-document.querySelectorAll('.scen button').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('.scen button').forEach(x=>x.classList.toggle('on',x===b));
+let cur=32, rotationTimer=null, semaVisible=false;
+function selectScenario(b){
+  scenarioButtons.forEach(x=>{
+    const active=x===b;
+    x.classList.toggle('on',active);
+    x.setAttribute('aria-pressed',String(active));
+  });
   const v=+b.dataset.v, [c,t,d]=S[v];
   arc.setAttribute('stroke-dasharray',`${Math.max(v,.01)} 100`); arc.style.stroke=c;
   vd.innerHTML=`<i style="background:${c};color:${c}"></i>${t}`; vt.textContent=d;
   const from=cur; cur=v; let t0;
   const tick=ts=>{t0??=ts;const k=reduce?1:Math.min(1,(ts-t0)/800);dn.textContent=Math.round(from+(v-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)};
   requestAnimationFrame(tick);
-}));
+}
+function stopRotation(){
+  if(rotationTimer!==null){clearInterval(rotationTimer);rotationTimer=null}
+}
+function startRotation(){
+  if(reduce||document.hidden||!semaVisible||sema.matches(':hover')||sema.contains(document.activeElement)||rotationTimer!==null) return;
+  rotationTimer=setInterval(()=>{
+    const index=scenarioButtons.findIndex(b=>+b.dataset.v===cur);
+    const next=scenarioButtons[(index+1)%scenarioButtons.length];
+    if(next) selectScenario(next);
+  },4200);
+}
+scenarioButtons.forEach(b=>b.addEventListener('click',()=>selectScenario(b)));
+sema.addEventListener('pointerenter',stopRotation);
+sema.addEventListener('pointerleave',startRotation);
+sema.addEventListener('focusin',stopRotation);
+sema.addEventListener('focusout',()=>requestAnimationFrame(startRotation));
+document.addEventListener('visibilitychange',()=>document.hidden?stopRotation():startRotation());
+const semaObserver=new IntersectionObserver(entries=>{
+  semaVisible=entries[0].isIntersecting;
+  if(semaVisible) startRotation(); else stopRotation();
+},{threshold:.35});
+semaObserver.observe(sema);
 
 /* ---------- Gallery ---------- */
 const g=document.getElementById('gallery');
