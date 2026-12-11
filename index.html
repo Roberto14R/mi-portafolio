@@ -103,8 +103,9 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:
 .hint kbd{font-family:inherit;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--fg)}
 .intro-copy{position:absolute;left:0;right:0;bottom:64px;text-align:center;font-size:14px;color:var(--muted);opacity:0;animation:roleIn .8s forwards 1.7s}
 @media (max-width:700px){
-  .roles{font-size:.82rem}
-  .roles .r1{top:3%;left:5%}.roles .r2{top:3%;right:5%}.roles .r3{top:auto;bottom:17%;left:5%}.roles .r4{top:auto;bottom:17%;right:5%}
+  .roles{font-size:clamp(.8rem,3.5vw,1rem)}
+  .roles span{line-height:1.15}
+  .roles .r1{top:8%;left:7%}.roles .r2{top:8%;right:7%}.roles .r3{top:auto;bottom:10%;left:7%}.roles .r4{top:auto;bottom:10%;right:7%}
   .lanyard{transform:scale(.8);transform-origin:50% 0;margin-top:0}
   .hint{white-space:normal;bottom:14px}
   .intro-copy{bottom:62px;padding-inline:16px}
