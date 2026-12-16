@@ -261,12 +261,10 @@ section.chap{position:relative;padding-block:clamp(72px,12vw,140px)}
 .gallery figure{flex:0 0 min(86%,900px);scroll-snap-align:center;margin:0;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.1);position:relative;min-width:0}
 .gallery-open{position:relative;display:block;width:100%;padding:0;border:0;background:#080808;color:inherit;text-align:left;cursor:zoom-in}
 .gallery img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.gallery video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#080808}
 .gallery figure:hover .gallery-open img{transform:scale(1.03)}
 .gallery-zoom{position:absolute;top:14px;right:14px;font-family:var(--mono);font-size:11px;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);padding:6px 10px;border:1px solid rgba(255,255,255,.15);border-radius:999px}
 .gallery-open:focus-visible{outline:3px solid var(--cobalt-2);outline-offset:-3px}
 .gallery figcaption{position:absolute;left:14px;bottom:14px;font-family:var(--mono);font-size:12px;background:rgba(0,0,0,.65);backdrop-filter:blur(8px);padding:6px 12px;border-radius:999px}
-.gallery .video-card figcaption{top:14px;bottom:auto}
 @media (max-width:760px){.design-intro{display:flex;flex-direction:column;align-items:stretch;min-height:0}.design-intro .chap-head{order:1;max-width:100%;padding-top:24px;margin:0}.design-intro .design-bg-video{position:relative;order:2;top:auto;right:auto;bottom:auto;z-index:1;width:100%;height:clamp(180px,50vw,240px);margin-top:18px;opacity:.76;mask-image:linear-gradient(180deg,transparent 0%,#000 20%,#000 82%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 20%,#000 82%,transparent 100%)}.design-intro:after{top:auto;bottom:0;height:clamp(180px,50vw,240px);background:linear-gradient(180deg,#000 0%,transparent 22%,transparent 80%,#000 100%)}}
 @media (max-width:520px){.design-intro .chap-head{max-width:100%;padding-top:24px}.gallery figure{flex-basis:100%}.gallery img{aspect-ratio:3/2}}
 .image-viewer{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(94vw,1400px);height:fit-content;max-width:none;max-height:94vh;padding:54px 18px 18px;border:1px solid rgba(255,255,255,.16);border-radius:18px;background:#08090d;color:var(--fg);overflow:auto}
@@ -1016,13 +1014,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <span class="gallery-zoom" aria-hidden="true">Ampliar ↗</span>
        </button>
        <figcaption>La Estrella del Barrio · portada</figcaption>
-      </figure>
-      <figure class="video-card">
-       <video controls playsinline preload="metadata" poster="Dise%C3%B1os/diseno1.jpg" aria-label="Video del proceso de diseño de portadas">
-        <source src="Dise%C3%B1os/Videos/dise%C3%B1os%20en%20spotty.mp4" type="video/mp4">
-        Tu navegador no puede reproducir este video.
-       </video>
-       <figcaption>Diseños en Spotty · video</figcaption>
       </figure>
      </div>
      <div class="gal-ctrl">
