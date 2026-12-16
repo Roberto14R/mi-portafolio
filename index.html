@@ -168,7 +168,18 @@ section.chap{position:relative;padding-block:clamp(72px,12vw,140px)}
 @media (max-width:760px){.job{grid-template-columns:1fr;gap:14px}}
 
 /* JUEGO IA */
-.vr{background:radial-gradient(900px 500px at 15% 0%,rgba(58,109,255,.18),transparent 60%),radial-gradient(700px 500px at 100% 100%,rgba(255,194,234,.08),transparent 60%),#0a0c13;border-block:1px solid var(--line)}
+.vr{padding-block:clamp(16px,2vw,24px);background:radial-gradient(900px 620px at 74% 48%,rgba(54,111,235,.48),transparent 72%),radial-gradient(700px 500px at 100% 100%,rgba(58,109,255,.14),transparent 60%),#0a0c13;border-block:1px solid var(--line)}
+.juego-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);grid-template-rows:auto auto;column-gap:clamp(24px,5vw,68px);row-gap:8px;align-items:start;margin-bottom:0}
+.juego-hero .chap-head{margin:0}
+.juego-hero .chap-head{grid-column:1;grid-row:1}
+.juego-hero .project-details{grid-column:1;grid-row:2;margin-top:0}
+.juego-hero .project-details[open]{grid-column:1/-1;grid-row:3}
+.juego-visual{position:relative;grid-column:2;grid-row:1/3;min-width:0}
+.juego-visual:before,.juego-visual:after{content:"";position:absolute;top:50%;left:50%;width:74%;aspect-ratio:1;border:1px solid rgba(127,160,255,.12);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.juego-visual:after{width:54%;border-style:dashed;opacity:.7}
+.juego-ia-3d-container{position:relative;z-index:1;width:100%;height:clamp(260px,34vh,360px);overflow:visible;background:transparent}
+#visor-juego-ia{display:block;width:100%;height:100%;background-color:transparent;outline:none;animation:visor-float 6s ease-in-out infinite}
+@keyframes visor-float{0%,100%{transform:translateY(0) scale(1.24)}50%{transform:translateY(-7px) scale(1.24)}}
 .vr-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .screen{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 40px 80px -30px rgba(58,109,255,.45)}
 .screen video,.screen img,.screen iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
@@ -186,7 +197,7 @@ section.chap{position:relative;padding-block:clamp(72px,12vw,140px)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .chip{font-family:var(--mono);font-size:11.5px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);color:#cdd3e1;background:rgba(255,255,255,.03)}
 .note{margin-top:18px;font-size:13.5px;color:var(--muted);border-left:2px solid var(--cobalt);padding-left:12px}
-@media (max-width:900px){.vr-grid{grid-template-columns:1fr}}
+@media (max-width:900px){.vr{padding-block:12px}.juego-hero{grid-template-columns:1fr;grid-template-rows:auto auto auto;gap:10px;margin-bottom:0}.juego-hero .chap-head,.juego-hero .project-details,.juego-hero .project-details[open],.juego-visual{grid-column:1}.juego-hero .chap-head{grid-row:1}.juego-visual{grid-row:2;width:100%;margin:0}.juego-hero .project-details,.juego-hero .project-details[open]{grid-row:3}.juego-ia-3d-container{height:clamp(240px,44vh,320px)}#visor-juego-ia{transform:scale(1.12);animation:none}.vr-grid{grid-template-columns:1fr}}
 .vr-shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(32px,5vw,56px)}
 .shot{margin:0;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;min-width:0}
 .shot.wide{grid-column:span 2}
@@ -242,6 +253,10 @@ section.chap{position:relative;padding-block:clamp(72px,12vw,140px)}
 /* DISEÑO */
 .design{background:#000}
 .design .chap-head h2 i{font-style:normal;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.design-intro{position:relative;display:grid;align-items:center;min-height:clamp(300px,36vw,430px);margin-bottom:clamp(32px,5vw,56px);isolation:isolate}
+.design-intro .chap-head{position:relative;z-index:2;max-width:58%;margin:0}
+.design-intro .design-bg-video{position:absolute;z-index:-1;top:0;right:0;width:68%;height:100%;object-fit:cover;opacity:.76;pointer-events:none;mask-image:linear-gradient(90deg,transparent 0%,#000 26%,#000 78%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 26%,#000 78%,transparent 100%)}
+.design-intro:after{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.92) 32%,rgba(0,0,0,.18) 72%,#000 100%),linear-gradient(0deg,#000 0%,transparent 24%,transparent 78%,#000 100%)}
 .gallery{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:#2a3042 transparent}
 .gallery figure{flex:0 0 min(86%,900px);scroll-snap-align:center;margin:0;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.1);position:relative;min-width:0}
 .gallery-open{position:relative;display:block;width:100%;padding:0;border:0;background:#080808;color:inherit;text-align:left;cursor:zoom-in}
@@ -252,7 +267,8 @@ section.chap{position:relative;padding-block:clamp(72px,12vw,140px)}
 .gallery-open:focus-visible{outline:3px solid var(--cobalt-2);outline-offset:-3px}
 .gallery figcaption{position:absolute;left:14px;bottom:14px;font-family:var(--mono);font-size:12px;background:rgba(0,0,0,.65);backdrop-filter:blur(8px);padding:6px 12px;border-radius:999px}
 .gallery .video-card figcaption{top:14px;bottom:auto}
-@media (max-width:520px){.gallery figure{flex-basis:100%}.gallery img{aspect-ratio:3/2}}
+@media (max-width:760px){.design-intro{display:flex;flex-direction:column;align-items:stretch;min-height:0}.design-intro .chap-head{order:1;max-width:100%;padding-top:24px;margin:0}.design-intro .design-bg-video{position:relative;order:2;top:auto;right:auto;bottom:auto;z-index:1;width:100%;height:clamp(180px,50vw,240px);margin-top:18px;opacity:.76;mask-image:linear-gradient(180deg,transparent 0%,#000 20%,#000 82%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 20%,#000 82%,transparent 100%)}.design-intro:after{top:auto;bottom:0;height:clamp(180px,50vw,240px);background:linear-gradient(180deg,#000 0%,transparent 22%,transparent 80%,#000 100%)}}
+@media (max-width:520px){.design-intro .chap-head{max-width:100%;padding-top:24px}.gallery figure{flex-basis:100%}.gallery img{aspect-ratio:3/2}}
 .image-viewer{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(94vw,1400px);height:fit-content;max-width:none;max-height:94vh;padding:54px 18px 18px;border:1px solid rgba(255,255,255,.16);border-radius:18px;background:#08090d;color:var(--fg);overflow:auto}
 .image-viewer::backdrop{background:rgba(0,0,0,.9);backdrop-filter:blur(8px)}
 .image-viewer img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(94vh - 108px);object-fit:contain;margin:0 auto}
@@ -265,6 +281,16 @@ section.chap{position:relative;padding-block:clamp(72px,12vw,140px)}
 .btn:hover{background:#1e2433;border-color:rgba(127,160,255,.45)}
 .btn.primary{background:var(--cobalt);border-color:var(--cobalt)}
 .btn.primary:hover{background:#4d7cff}
+.project-details{margin-top:24px}
+.project-details summary{list-style:none;width:max-content;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s,border-color .35s}
+.project-details summary:active{transform:scale(.97)}
+.project-details summary::-webkit-details-marker{display:none}
+.project-details summary:focus-visible{outline:2px solid var(--cobalt-2);outline-offset:3px}
+.project-details .details-label-less{display:none}
+.project-details[open] .details-label-more{display:none}
+.project-details[open] .details-label-less{display:inline}
+.project-details-content{max-height:0;margin-top:0;overflow:hidden;opacity:0;transform:translateY(-14px);transition:max-height .65s cubic-bezier(.22,.75,.18,1),margin-top .65s cubic-bezier(.22,.75,.18,1),opacity .45s ease,transform .65s cubic-bezier(.22,.75,.18,1)}
+.project-details.is-open .project-details-content{max-height:var(--details-height,5000px);margin-top:28px;opacity:1;transform:translateY(0)}
 
 /* CONTACTO */
 .contact{text-align:center;overflow:hidden}
@@ -284,7 +310,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 /* FanIA */
 .fania{position:relative;overflow:hidden;background:radial-gradient(850px 540px at 92% 4%,rgba(155,107,255,.16),transparent 62%),var(--ink);border-top:1px solid var(--line)}
-.fania-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:clamp(28px,6vw,80px);align-items:center;padding:clamp(24px,5vw,58px);margin-bottom:clamp(58px,9vw,100px);border:1px solid var(--line);border-radius:28px;background:linear-gradient(125deg,rgba(255,255,255,.035),rgba(155,107,255,.06));}
+.fania-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:clamp(28px,6vw,80px);align-items:center;padding:clamp(24px,5vw,58px);margin-bottom:24px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(125deg,rgba(255,255,255,.035),rgba(155,107,255,.06));}
 .fania-title{font-size:clamp(4rem,9vw,7.8rem);line-height:.88;letter-spacing:-.07em;margin:18px 0}
 .fania-title em{font-style:normal;color:var(--violet)}
 .fania-lead{max-width:58ch;color:var(--muted);font-size:clamp(16px,1.8vw,19px)}
@@ -294,8 +320,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .fania-radar:before,.fania-radar:after{content:"";position:absolute;inset:12%;border:1px solid rgba(155,107,255,.28);border-radius:50%;animation:fania-pulse 4s ease-out infinite}
 .fania-radar:after{inset:28%;animation-delay:1.4s}
 .fania-radar-ring{position:absolute;inset:4%;border:1px dashed rgba(255,255,255,.12);border-radius:50%}
-.fania-beacon{position:relative;z-index:1;width:112px;aspect-ratio:1;border:1px solid rgba(155,107,255,.6);border-radius:32px;display:grid;place-items:center;background:linear-gradient(145deg,#222033,#11131d);box-shadow:0 0 70px rgba(155,107,255,.2),inset 0 0 30px rgba(155,107,255,.12);font-family:var(--display);font-size:2.3rem;font-weight:800;letter-spacing:-.08em}
-.fania-beacon em{color:var(--violet);font-style:normal}
+.fania-beacon{position:relative;isolation:isolate;z-index:1;width:112px;aspect-ratio:1;border:1px solid rgba(155,107,255,.6);border-radius:32px;display:grid;place-items:center;background:linear-gradient(145deg,#222033,#11131d);box-shadow:0 0 70px rgba(155,107,255,.2),inset 0 0 30px rgba(155,107,255,.12)}
+.fania-beacon:before,.fania-beacon:after{content:"";position:absolute;z-index:0;inset:12px;border:1px solid rgba(180,147,255,.6);border-radius:50%;pointer-events:none;animation:fania-thought-wave 3.2s ease-out infinite}
+.fania-beacon:after{animation-delay:1.6s}
+.fania-brain{position:relative;z-index:1;width:62px;height:62px;overflow:visible;filter:drop-shadow(0 0 12px rgba(155,107,255,.48))}
+.fania-brain path{fill:rgba(155,107,255,.24);stroke:#ded2ff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.fania-brain path+path{fill:none;stroke:rgba(222,210,255,.76);stroke-width:1.8}
+.fania-spark{position:absolute;z-index:2;width:16px;height:16px;color:#c5aaff;opacity:0;pointer-events:none;animation:fania-spark-burst 2.4s ease-out infinite}
+.fania-spark svg{display:block;width:100%;height:100%;fill:currentColor}
+.fania-spark.one{top:16%;right:14%;--spark-x:14px;--spark-y:-16px}
+.fania-spark.two{top:52%;left:10%;width:12px;height:12px;--spark-x:-18px;--spark-y:7px;animation-delay:.8s}
+.fania-spark.three{right:16%;bottom:12%;width:11px;height:11px;--spark-x:15px;--spark-y:14px;animation-delay:1.5s}
 .fania-node{position:absolute;z-index:2;padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--muted);font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .fania-node:before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:var(--violet);box-shadow:0 0 12px var(--violet)}
 .fania-node.one{top:14%;left:0}
@@ -304,6 +339,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .fania-visual-caption{margin-top:2px;text-align:center;color:var(--muted);font:10px var(--mono);letter-spacing:.16em}
 .fania-visual-caption i{display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#72e6ba;box-shadow:0 0 12px #72e6ba}
 @keyframes fania-pulse{0%{transform:scale(.88);opacity:.7}100%{transform:scale(1.12);opacity:0}}
+@keyframes fania-thought-wave{0%{transform:scale(.55);opacity:.85}100%{transform:scale(1.8);opacity:0}}
+@keyframes fania-spark-burst{0%,12%{opacity:0;transform:translate(0,0) scale(.35)}28%{opacity:1}75%,100%{opacity:0;transform:translate(var(--spark-x),var(--spark-y)) scale(1)}}
 .fania-heading{max-width:740px;margin-bottom:28px}
 .fania-heading h3{font-size:clamp(1.8rem,4vw,3rem);line-height:1.05;letter-spacing:-.04em;margin:12px 0}
 .fania-heading p{max-width:62ch;color:var(--muted)}
@@ -376,6 +413,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .marquee .track{animation:none}
 }
   </style>
+ <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
  <script src="/_sdk/86a2694477808850.data_sdk.js" integrity="sha512-jqTUOfZarcHGozuXlEKn6FFKWcllUA29mlhMpHgOXiOBDh14I0Izwk2TdrTk8ra+S/5+XeFTdnJk0elL4XrVOg=="></script><script src="/_sdk/f029cb49dcb201f1.resizing_sdk.js" integrity="sha512-tD4B1KpcKEqZPFPQ+lW+LqYPL6GwSdg6BArSb366yCuHcnkChoDswQNORBNYhvZq8BF+0HgF6DAHi6KUvTur4w=="></script></head>
  <body>
   <div class="progress" id="progress"></div>
@@ -587,11 +625,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <span class="fania-node one">Señales</span>
         <span class="fania-node two">Contexto</span>
         <span class="fania-node three">Revisión</span>
-        <div class="fania-beacon">F<em>IA</em></div>
+        <div class="fania-beacon">
+         <svg class="fania-brain" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M39 14c-3-6-11-8-17-4-5 3-7 9-5 15-6 3-7 11-2 16-3 7 2 14 9 15 4 7 11 8 17 4V14Z"/>
+          <path d="M41 14c3-6 11-8 17-4 5 3 7 9 5 15 6 3 7 11 2 16 3 7-2 14-9 15-4 7-11 8-17 4V14Z"/>
+          <path d="M27 21c-6 2-7 9-2 12-4 5-2 10 3 12m25-24c6 2 7 9 2 12 4 5 2 10-3 12M40 15v43"/>
+         </svg>
+         <span class="fania-spark one"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0 10 6 16 8 10 10 8 16 6 10 0 8 6 6Z"/></svg></span>
+         <span class="fania-spark two"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0 10 6 16 8 10 10 8 16 6 10 0 8 6 6Z"/></svg></span>
+         <span class="fania-spark three"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0 10 6 16 8 10 10 8 16 6 10 0 8 6 6Z"/></svg></span>
+        </div>
        </div>
        <div class="fania-visual-caption"><i></i>PERSONA EN CONTROL</div>
       </div>
      </div>
+     <details class="project-details fania-details">
+      <summary class="btn primary"><span class="details-label-more">Ver más</span><span class="details-label-less">Ver menos</span></summary>
+      <div class="project-details-content">
      <div class="fania-heading reveal" data-io="">
       <div class="eyebrow">01 · Del dato al contexto</div>
       <h3>Una alerta aislada no cuenta toda la historia.</h3>
@@ -703,76 +753,90 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <span class="chip">Python</span><span class="chip">Django</span><span class="chip">PostgreSQL</span><span class="chip">IA aplicada</span><span class="chip">Linux</span><span class="chip">Pruebas automatizadas</span>
      </div>
      <p class="fania-note reveal" data-io=""><strong>Confidencialidad y propiedad.</strong> El producto y sus detalles internos pertenecen a la organización. Esta sección presenta mi experiencia y el enfoque general; no publica código, pantallas, datos, reglas de evaluación ni arquitectura reservada.</p>
+      </div>
+     </details>
     </div>
    </section>
    <!-- ================= JUEGO IA ================= -->
    <section class="chap vr" id="juego-ia">
     <div class="wrap">
-     <div class="chap-head">
-      <div class="eyebrow">04 · Proyecto VR · EXPOTEL2025</div>
-      <h2><span class="split-line" data-io=""><span>Juego_IA</span></span></h2>
-      <p class="lead">Mini arcades en realidad virtual para niños menores de 10 años. Se juegan con el movimiento de la cabeza, y mientras el niño juega, una IA con perfil de analista psicopedagógico conversa con él para detectar señales de posible abuso.</p>
-     </div>
-     <div class="vr-grid">
-      <div class="reveal" data-io="">
-       <div class="screen">
-        <iframe src="https://www.youtube.com/embed/NXaWfRmBHHU?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=NXaWfRmBHHU" title="Demostración del juego Juego_IA" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen=""></iframe>
-        <div class="rec">VISTA DEL JUEGO</div>
-       </div>
-       <p class="caption">Recorrido rápido del juego: pantalla de inicio UT Neza, Arcade de introducción, episodios con preguntas y Arcade 1 «Esquiva los meteoritos».</p>
-       <div class="chips reveal" data-io="">
-        <span class="chip">Realidad virtual</span><span class="chip">Head tracking</span><span class="chip">IA conversacional</span><span class="chip">API key</span><span class="chip">Psicopedagogía</span>
-       </div>
-       <p class="note reveal" data-io="">Proyecto estudiantil presentado en EXPOTEL2025, en la UTN. Es un prototipo abierto a desarrollo.</p>
+     <div class="juego-hero">
+      <div class="chap-head">
+       <div class="eyebrow">04 · Proyecto VR · EXPOTEL2025</div>
+       <h2><span class="split-line" data-io=""><span>Juego_IA</span></span></h2>
+       <p class="lead">Prototipo presentado en EXPOTEL2025 que combina mini arcades en realidad virtual, controlados con movimientos de cabeza, y una experiencia conversacional con IA para explorar el acompañamiento psicopedagógico durante el juego.</p>
       </div>
-      <div>
-       <h3 class="title reveal" data-io="">Jugar para <span>escuchar</span></h3>
-       <p class="reveal" data-io="" style="color:#cdd3e1">El juego quita la presión de una entrevista formal. El niño se divierte y la IA hace preguntas estratégicas que ayudan a entender su situación emocional.</p>
-       <ol class="flow">
-        <li class="reveal" data-io="">
-         <div>
-          <b>El niño se pone el visor</b><span>Controla los mini arcades solo con el movimiento de la cabeza, sin mandos.</span>
-         </div>
-        </li>
-        <li class="reveal" data-io="">
-         <div>
-          <b>La IA entra en personaje</b><span>Mediante una API key se le asigna un perfil de analista psicopedagógico.</span>
-         </div>
-        </li>
-        <li class="reveal" data-io="">
-         <div>
-          <b>Preguntas estratégicas</b><span>Durante el juego, la IA pregunta de forma amable y adaptada a la edad.</span>
-         </div>
-        </li>
-        <li class="reveal" data-io="">
-         <div>
-          <b>Lectura emocional</b><span>Con las respuestas, el sistema estima el estado emocional del niño y señala posibles indicios de abuso.</span>
-         </div>
-        </li>
-       </ol>
+      <div class="juego-visual">
+       <div class="juego-ia-3d-container">
+        <model-viewer id="visor-juego-ia" src="EXPOTEL/objetos/0.glb" alt="Visor VR 3D" shadow-intensity="1" exposure="1.2" environment-image="neutral" disable-zoom disable-pan camera-controls camera-orbit="0deg 90deg auto" interpolation-decay="120" interaction-prompt="none" loading="lazy"></model-viewer>
+       </div>
       </div>
-     </div>
-     <div class="vr-shots">
-      <figure class="shot wide reveal" data-io="">
-       <img src="EXPOTEL/juego_foto1.jpg" alt="Un asistente prueba el visor de realidad virtual en el stand de Juego_IA" loading="lazy">
-       <figcaption>Prueba del visor en EXPOTEL2025</figcaption>
-      </figure>
-      <figure class="shot tall reveal" data-io="">
-       <img src="EXPOTEL/expotel.jpg" alt="Roberto con su equipo en el stand de Juego_IA" loading="lazy">
-       <figcaption>Con mi equipo en EXPOTEL2025</figcaption>
-      </figure>
-      <figure class="shot reveal" data-io="">
-       <img src="EXPOTEL/juego_episodio.jpg" alt="Pantalla del Episodio 1 con una pregunta y cuatro respuestas" loading="lazy">
-       <figcaption>Episodio 1 · pregunta estratégica</figcaption>
-      </figure>
-      <figure class="shot wide reveal" data-io="">
-       <iframe src="https://www.youtube.com/embed/Na1LYXBH5Qk?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=Na1LYXBH5Qk" title="Vista de dron de EXPOTEL2025" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen=""></iframe>
-       <figcaption>El equipo en EXPOTEL2025</figcaption>
-      </figure>
-      <figure class="shot reveal" data-io="">
-       <img src="EXPOTEL/juego_historia.jpg" alt="Escena ilustrada de la historia del juego" loading="lazy">
-       <figcaption>Escena de la historia</figcaption>
-      </figure>
+      <details class="project-details juego-details">
+       <summary class="btn primary"><span class="details-label-more">Ver más</span><span class="details-label-less">Ver menos</span></summary>
+       <div class="project-details-content">
+        <div class="vr-grid">
+         <div class="reveal" data-io="">
+          <div class="screen">
+           <iframe src="https://www.youtube.com/embed/NXaWfRmBHHU?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=NXaWfRmBHHU" title="Demostración del juego Juego_IA" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen=""></iframe>
+           <div class="rec">VISTA DEL JUEGO</div>
+          </div>
+          <p class="caption">Recorrido rápido del juego: pantalla de inicio UT Neza, Arcade de introducción, episodios con preguntas y Arcade 1 «Esquiva los meteoritos».</p>
+          <div class="chips reveal" data-io="">
+           <span class="chip">Realidad virtual</span><span class="chip">Head tracking</span><span class="chip">IA conversacional</span><span class="chip">API key</span><span class="chip">Psicopedagogía</span>
+          </div>
+          <p class="note reveal" data-io="">Proyecto estudiantil presentado en EXPOTEL2025, en la UTN. Es un prototipo abierto a desarrollo.</p>
+         </div>
+         <div>
+          <h3 class="title reveal" data-io="">Jugar para <span>escuchar</span></h3>
+          <p class="reveal" data-io="" style="color:#cdd3e1">El juego quita la presión de una entrevista formal. El niño se divierte y la IA hace preguntas estratégicas que ayudan a entender su situación emocional.</p>
+          <ol class="flow">
+           <li class="reveal" data-io="">
+            <div>
+             <b>El niño se pone el visor</b><span>Controla los mini arcades solo con el movimiento de la cabeza, sin mandos.</span>
+            </div>
+           </li>
+           <li class="reveal" data-io="">
+            <div>
+             <b>La IA entra en personaje</b><span>Mediante una API key se le asigna un perfil de analista psicopedagógico.</span>
+            </div>
+           </li>
+           <li class="reveal" data-io="">
+            <div>
+             <b>Preguntas estratégicas</b><span>Durante el juego, la IA pregunta de forma amable y adaptada a la edad.</span>
+            </div>
+           </li>
+           <li class="reveal" data-io="">
+            <div>
+             <b>Lectura emocional</b><span>Con las respuestas, el sistema estima el estado emocional del niño y señala posibles indicios de abuso.</span>
+            </div>
+           </li>
+          </ol>
+         </div>
+        </div>
+        <div class="vr-shots">
+         <figure class="shot wide reveal" data-io="">
+          <img src="EXPOTEL/juego_foto1.jpg" alt="Un asistente prueba el visor de realidad virtual en el stand de Juego_IA" loading="lazy">
+          <figcaption>Prueba del visor en EXPOTEL2025</figcaption>
+         </figure>
+         <figure class="shot tall reveal" data-io="">
+          <img src="EXPOTEL/expotel.jpg" alt="Roberto con su equipo en el stand de Juego_IA" loading="lazy">
+          <figcaption>Con mi equipo en EXPOTEL2025</figcaption>
+         </figure>
+         <figure class="shot reveal" data-io="">
+          <img src="EXPOTEL/juego_episodio.jpg" alt="Pantalla del Episodio 1 con una pregunta y cuatro respuestas" loading="lazy">
+          <figcaption>Episodio 1 · pregunta estratégica</figcaption>
+         </figure>
+         <figure class="shot wide reveal" data-io="">
+          <iframe src="https://www.youtube.com/embed/Na1LYXBH5Qk?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=Na1LYXBH5Qk" title="Vista de dron de EXPOTEL2025" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen=""></iframe>
+          <figcaption>El equipo en EXPOTEL2025</figcaption>
+         </figure>
+         <figure class="shot reveal" data-io="">
+          <img src="EXPOTEL/juego_historia.jpg" alt="Escena ilustrada de la historia del juego" loading="lazy">
+          <figcaption>Escena de la historia</figcaption>
+         </figure>
+        </div>
+       </div>
+      </details>
      </div>
     </div>
    </section>
@@ -921,10 +985,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
    <!-- ================= DISEÑO ================= -->
    <section class="chap design" id="diseno">
     <div class="wrap">
-     <div class="chap-head">
-      <div class="eyebrow">07 · Diseño gráfico</div>
-      <h2><span class="split-line" data-io=""><span>Del boceto a</span></span><span class="split-line" data-io=""><span><i>cromo</i> digital</span></span></h2>
-      <p class="lead">Ilustraciones y portadas para artistas musicales. Cada pieza empieza a lápiz y termina en Photoshop y Canva, con una estética Y2K de cromo, cadenas y corazones iridiscentes.</p>
+     <div class="design-intro">
+      <video class="design-bg-video" autoplay muted loop playsinline preload="metadata" poster="Dise%C3%B1os/diseno1.jpg" aria-hidden="true" tabindex="-1">
+       <source src="Dise%C3%B1os/Videos/dise%C3%B1os%20en%20spotty.mp4" type="video/mp4">
+      </video>
+      <div class="chap-head">
+       <div class="eyebrow">07 · Diseño gráfico</div>
+       <h2><span class="split-line" data-io=""><span>Del boceto a</span></span><span class="split-line" data-io=""><span><i>cromo</i> digital</span></span></h2>
+       <p class="lead">Ilustraciones y portadas para artistas musicales. Cada pieza empieza a lápiz y termina en Photoshop y Canva, con una estética Y2K de cromo, cadenas y corazones iridiscentes.</p>
+      </div>
      </div>
      <div class="gallery" id="gallery" tabindex="0" aria-label="Galería de diseños">
       <figure>
@@ -1004,6 +1073,72 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <script>
 (()=>{
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Smooth project details ---------- */
+document.querySelectorAll('.project-details').forEach(details=>{
+  const summary=details.querySelector('summary');
+  const content=details.querySelector('.project-details-content');
+  if(!summary || !content) return;
+  let closeTimer=null;
+
+  summary.addEventListener('click',event=>{
+    event.preventDefault();
+    if(details.open && details.classList.contains('is-open')){
+      if(closeTimer) window.clearTimeout(closeTimer);
+      details.classList.remove('is-open');
+      if(reduce){
+        details.open=false;
+      }else{
+        closeTimer=window.setTimeout(()=>{
+          details.open=false;
+          closeTimer=null;
+        },650);
+      }
+    }else{
+      if(closeTimer){
+        window.clearTimeout(closeTimer);
+        closeTimer=null;
+      }
+      details.open=true;
+      const height=content.scrollHeight;
+      content.style.setProperty('--details-height',`${height}px`);
+      if(reduce){
+        details.classList.add('is-open');
+      }else{
+        requestAnimationFrame(()=>details.classList.add('is-open'));
+      }
+    }
+  });
+
+  window.addEventListener('resize',()=>{
+    if(details.open){
+      content.style.setProperty('--details-height',`${content.scrollHeight}px`);
+    }
+  });
+});
+
+const juegoViewer=document.getElementById('visor-juego-ia');
+if(juegoViewer && !reduce && matchMedia('(hover: hover) and (pointer: fine)').matches){
+  customElements.whenDefined('model-viewer').then(()=>{
+    let pointerFrame=0,pointerPosition=null;
+    const updateOrbit=()=>{
+      pointerFrame=0;
+      if(!pointerPosition) return;
+      const bounds=juegoViewer.getBoundingClientRect();
+      const x=Math.max(-1,Math.min(1,((pointerPosition.x-bounds.left)/bounds.width)*2-1));
+      const y=Math.max(-1,Math.min(1,((pointerPosition.y-bounds.top)/bounds.height)*2-1));
+      juegoViewer.setAttribute('camera-orbit',`${(x*-35).toFixed(2)}deg ${(90-y*15).toFixed(2)}deg auto`);
+    };
+    juegoViewer.addEventListener('pointermove',event=>{
+      pointerPosition={x:event.clientX,y:event.clientY};
+      if(!pointerFrame) pointerFrame=requestAnimationFrame(updateOrbit);
+    });
+    juegoViewer.addEventListener('pointerleave',()=>{
+      pointerPosition=null;
+      juegoViewer.setAttribute('camera-orbit','0deg 90deg auto');
+    });
+  });
+}
 
 /* ---------- Lanyard physics ---------- */
 const pivot=document.getElementById('pivot'), badge=document.getElementById('badge'),
